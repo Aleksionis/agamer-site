@@ -40,3 +40,7 @@ footer{text-align:center;padding:40px 5vw;border-top:1px solid #f5c54222;color:v
 .fees td{color:var(--t)}
 .fees tr:last-child td{border-bottom:0}
 .fees tbody tr:nth-child(even) td{background:#0006}
+.hero .support-cta{margin-top:36px}
+.hero .support-cta .sub{font-size:1rem}
+.hero .support-cta .cta{margin-top:14px}
+.nav nav a[aria-current="page"]{color:var(--g)}
