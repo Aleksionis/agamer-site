@@ -28,9 +28,17 @@ footer{text-align:center;padding:40px 5vw;border-top:1px solid #f5c54222;color:v
 .wallets .wallet + .wallet{margin-top:28px;padding-top:24px;border-top:1px solid #f5c54222}
 .wallets .wallet .note{margin:.2em 0 12px}
 
-#play,#poker{scroll-margin-top:72px}
-@media(max-width:900px){#play,#poker{scroll-margin-top:136px}}
-@media(max-width:600px){#play,#poker{scroll-margin-top:160px}}
+#play,#poker,#ai{scroll-margin-top:72px}
+@media(max-width:900px){#play,#poker,#ai{scroll-margin-top:136px}}
+@media(max-width:600px){#play,#poker,#ai{scroll-margin-top:160px}}
+.ai-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);gap:36px 48px;align-items:center;margin-top:12px}
+.ai-copy{text-align:left}
+.ai-copy h3{margin:0 0 .5em;color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.25;background:none;-webkit-background-clip:unset;background-clip:unset}
+.ai-copy p{margin:0 0 .85em;color:var(--m);font-size:1.08rem;line-height:1.75}
+.ai-copy p:last-child{margin-bottom:0}
+.ai-poster{margin:0;justify-self:center;width:min(100%,380px)}
+.ai-poster img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222;background:#070604}
+@media(max-width:800px){.ai-feature{grid-template-columns:1fr;gap:28px}.ai-copy{text-align:center}.ai-poster{width:min(100%,420px)}}
 #play .gameicon,#poker .gameicon{display:block;width:112px;height:112px;margin:0 auto 16px;border-radius:22px;border:1px solid #f5c54255;box-shadow:0 0 30px #f5c54233;object-fit:cover}
 #play .playposter,#poker .playposter{display:block;width:100%;max-width:960px;height:auto;margin:18px auto;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222}
 #play .sub + .sub,#poker .sub + .sub{margin-top:.8em}
