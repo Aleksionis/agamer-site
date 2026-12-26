@@ -1,7 +1,7 @@
 :root{--g:#f5c542;--g2:#b8860b;--t:#e9e4d6;--m:#9a9384}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000 radial-gradient(ellipse at top,#2a1f05 0,#000 60%) no-repeat;color:var(--t);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--g)}.nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 5vw;background:#000c;backdrop-filter:blur(8px);border-bottom:1px solid #f5c54222}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none}.nav nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px}.nav nav a{color:var(--t);text-decoration:none}.nav nav a:hover{color:var(--g)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none}.nav nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px}.nav nav a{color:var(--t);text-decoration:none}.nav nav a:hover,.nav nav a[aria-current="page"],.nav nav a.film{color:var(--g)}
 section{max-width:1100px;margin:auto;padding:80px 5vw}.hero{text-align:center;padding-top:60px}
 .logo{width:min(260px,60vw);height:auto;border-radius:50%;filter:drop-shadow(0 0 40px #f5c54288);animation:p 4s ease-in-out infinite}@keyframes p{50%{filter:drop-shadow(0 0 70px #f5c542bb)}}
 h1{font-size:clamp(2.4rem,7vw,4.5rem);margin:.3em 0 .2em;letter-spacing:.02em}h1 span,h2{background:linear-gradient(90deg,#ffe08a,var(--g),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -28,9 +28,9 @@ footer{text-align:center;padding:40px 5vw;border-top:1px solid #f5c54222;color:v
 .wallets .wallet + .wallet{margin-top:28px;padding-top:24px;border-top:1px solid #f5c54222}
 .wallets .wallet .note{margin:.2em 0 12px}
 
-#play,#poker,#ai{scroll-margin-top:72px}
-@media(max-width:900px){#play,#poker,#ai{scroll-margin-top:136px}}
-@media(max-width:600px){#play,#poker,#ai{scroll-margin-top:160px}}
+#play,#poker,#ai,#film{scroll-margin-top:72px}
+@media(max-width:900px){#play,#poker,#ai,#film{scroll-margin-top:136px}}
+@media(max-width:600px){#play,#poker,#ai,#film{scroll-margin-top:160px}}
 .ai-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);gap:36px 48px;align-items:center;margin-top:12px}
 .ai-copy{text-align:left}
 .ai-copy h3{margin:0 0 .5em;color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.25;background:none;-webkit-background-clip:unset;background-clip:unset}
@@ -40,7 +40,7 @@ footer{text-align:center;padding:40px 5vw;border-top:1px solid #f5c54222;color:v
 .ai-poster img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222;background:#070604}
 @media(max-width:800px){.ai-feature{grid-template-columns:1fr;gap:28px}.ai-copy{text-align:center}.ai-poster{width:min(100%,420px)}}
 #play .gameicon,#poker .gameicon{display:block;width:112px;height:112px;margin:0 auto 16px;border-radius:22px;border:1px solid #f5c54255;box-shadow:0 0 30px #f5c54233;object-fit:cover}
-#play .playposter,#poker .playposter{display:block;width:100%;max-width:960px;height:auto;margin:18px auto;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222}
+#play .playposter,#poker .playposter,#film .playposter{display:block;width:100%;max-width:960px;height:auto;margin:18px auto;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222}
 #play .sub + .sub,#poker .sub + .sub{margin-top:.8em}
 .fees{width:100%;max-width:520px;margin:22px auto 0;border-collapse:collapse;background:#0b0905;border:1px solid #f5c54244;border-radius:14px;overflow:hidden}
 .fees th,.fees td{padding:10px 16px;text-align:left;border-bottom:1px solid #f5c54222}
