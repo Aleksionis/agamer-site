@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGAMER Blockchain — Coin A Presale</title>
+<meta name="description" content="Coin A presale for the AGAMER blockchain. Five rounds from 28 December 2026 to 25 February 2027. Pay in USDT, GRAM or XAUt0 on TON from a wallet you control.">
+<link rel="canonical" href="https://agamer.space/presale/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agamer.space/presale/">
+<meta property="og:title" content="AGAMER Blockchain — Coin A Presale">
+<meta property="og:description" content="Coin A is the native coin of the upcoming AGAMER blockchain. Five presale rounds, paid on TON and claimed from the same wallet in 2027.">
+<meta property="og:image" content="https://agamer.space/assets/coin-a-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AGAMER Blockchain — Coin A Presale">
+<meta name="twitter:description" content="Coin A presale for the AGAMER blockchain. Pay on TON from a wallet you control.">
+<meta name="twitter:image" content="https://agamer.space/assets/coin-a-logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.hero.presale{padding-top:36px}
+.hero.presale h1{font-size:clamp(1.7rem,5vw,3.2rem)}
+.hero.presale .logo{width:min(220px,56vw)}
+.hero.presale .lead,.hero.presale .sub{max-width:760px}
+.hero.presale .sub+.sub{margin-top:.85em}
+.status{display:inline-flex;align-items:center;gap:8px;margin:22px auto 0;padding:8px 16px;border:1px solid #f5c54266;border-radius:999px;color:#ffe08a;font-weight:700}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:28px auto 0;max-width:900px}
+.facts div{background:#0b0905;border:1px solid #f5c54233;border-radius:14px;padding:16px}
+.facts dt{color:var(--m);font-size:.82rem}
+.facts dd{margin:4px 0 0;font-weight:700;color:#fff;font-size:1.05rem}
+.copy{max-width:800px;margin:18px auto 0;color:var(--m);text-align:center}
+.copy strong{color:var(--t)}
+.table-wrap{max-width:960px;margin:28px auto 0;overflow-x:auto;border:1px solid #f5c54244;border-radius:16px;background:#0b0905}
+.rounds{width:100%;border-collapse:collapse;min-width:720px}
+.rounds th,.rounds td{padding:12px 14px;text-align:left;border-bottom:1px solid #f5c54222;vertical-align:top}
+.rounds th{color:#ffd99a;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.rounds td{color:var(--t)}
+.rounds tr:last-child td{border-bottom:0}
+.rounds tr.is-live td{background:#f5c54214}
+.rounds .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--g);color:var(--g);font-size:.72rem;font-weight:700;letter-spacing:.03em}
+.progress{max-width:800px;margin:28px auto 0;background:#0b0905;border:1px solid #f5c54244;border-radius:20px;padding:24px}
+.progress h3{margin:0 0 8px;color:#fff;font-size:1.15rem;background:none;-webkit-background-clip:unset;background-clip:unset}
+.bar{height:14px;border-radius:999px;background:#000;border:1px solid #f5c54244;overflow:hidden;margin:14px 0 10px}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd75e,var(--g2));transition:width .4s ease}
+.progress .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--m);font-size:.92rem}
+.warn-box{max-width:800px;margin:28px auto 0;background:#1a1204;border:2px solid var(--g);border-radius:18px;padding:22px 22px 18px;box-shadow:0 0 40px #f5c54233}
+.warn-box h3{margin:0 0 10px;color:#ffe08a;font-size:1.2rem;background:none;-webkit-background-clip:unset;background-clip:unset}
+.warn-box p{margin:0 0 .7em;color:var(--t)}
+.warn-box p:last-child{margin:0}
+.warn-box strong{color:#fff}
+#warn-address{overflow-wrap:anywhere;word-break:break-all}
+.rules{max-width:800px;margin:22px auto 0;padding:0 0 0 1.2em;color:var(--m)}
+.rules li{margin:0 0 .7em}
+.rules strong{color:var(--t)}
+.pay{max-width:800px}
+.pay .coin{margin-top:22px}
+.wallet-name{margin:0 0 6px;color:#fff;font-size:1.15rem;font-weight:700}
+.domain{margin:0 0 14px;color:var(--g);font-weight:700;font-size:1.05rem}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.calc label{display:flex;flex-direction:column;gap:6px;color:var(--m);font-size:.9rem}
+.calc input,.calc select{width:100%;background:#000;color:#fff;border:1px solid #f5c54255;border-radius:12px;padding:12px 14px;font:inherit}
+.calc input:focus,.calc select:focus{outline:2px solid var(--g);outline-offset:1px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.out div{background:#000;border:1px solid #f5c54222;border-radius:12px;padding:14px}
+.out dt{color:var(--m);font-size:.82rem}
+.out dd{margin:4px 0 0;color:#fff;font-weight:700;overflow-wrap:anywhere}
+.rate-line{margin:14px 0 0;color:var(--m);font-size:.9rem}
+#ton-connect{margin:16px 0 8px;min-height:48px}
+.connected{margin:8px 0 0;color:var(--m);font-size:.92rem;overflow-wrap:anywhere}
+.connected strong{color:var(--t)}
+.buy-row{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.buy-row .btn{border:0;cursor:pointer;font:inherit}
+.buy-row .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+#buy-status{margin:12px 0 0;color:var(--m);font-size:.92rem}
+.fallback{margin-top:22px;padding-top:18px;border-top:1px solid #f5c54222}
+.fallback h3{margin:0 0 8px;color:#fff;font-size:1.05rem;background:none;-webkit-background-clip:unset;background-clip:unset}
+.master{margin:8px 0 0;color:var(--m);font-size:.85rem;overflow-wrap:anywhere}
+@media(max-width:700px){
+.hero.presale{padding-top:20px}
+.calc,.out{grid-template-columns:1fr}
+.buy-row .btn,.buy-row .btn.ghost{width:100%;text-align:center}
+.progress,.warn-box{padding:18px}
+}
+@media(max-width:760px){
+.table-wrap{overflow:visible;border:0;background:transparent}
+.rounds{min-width:0}
+.rounds thead{display:none}
+.rounds,.rounds tbody,.rounds tr,.rounds td{display:block;width:100%}
+.rounds tr{background:#0b0905;border:1px solid #f5c54244;border-radius:14px;margin:0 0 10px;padding:10px 14px}
+.rounds tr.is-live{border-color:var(--g)}
+.rounds td{border:0;padding:3px 0}
+.rounds td::before{content:attr(data-label);display:inline-block;min-width:92px;color:var(--m);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/favicon-32.png" alt="" width="28" height="28">Agamer Universe</a><nav><a href="/#about">About</a><a href="/#ai">AI</a><a href="/#coin">AGAMER</a><a href="/#wallets">Wallets</a><a href="/tokenomics/">Tokenomics</a><a href="/whitepaper/">White Paper</a><a href="/presale/" aria-current="page">Presale</a><a href="/game/">Game</a><a href="/film/">Film</a><a href="/games/roblox/">Roblox</a><a href="/merch/">Merch</a><a href="/donate/">Donate</a><a href="/#community">Community</a></nav></header>
+<main>
+<section class="hero presale">
+<img class="logo" src="/assets/coin-a-logo.svg" alt="Coin A logo" width="220" height="220">
+<h1>AGAMER Blockchain — <span>Coin A Presale</span></h1>
+<p class="lead">Coin A is the native coin of the upcoming AGAMER blockchain, launching in 2027. The current AGAMER jetton stays on TON.</p>
+<p class="status"><span class="dot" aria-hidden="true"></span><span id="round-status">Round 1 is live</span></p>
+<p class="sub" id="countdown" style="margin-top:12px">Round 1 closes 31 December 2026, 23:59 CET.</p>
+<div class="cta"><a class="btn" href="#buy">Buy Coin A</a><a class="btn ghost" href="#rounds">See the rounds</a></div>
+</section>
+
+<section id="supply">
+<h2>Global supply</h2>
+<p class="sub">Total supply follows Earth’s population, with a floor so it cannot fall below today’s baseline.</p>
+<dl class="facts">
+<div><dt>Floor</dt><dd>8,334,000,000 A</dd></div>
+<div><dt>As of</dt><dd>28 December 2026</dd></div>
+<div><dt>Target baseline</dt><dd>~8,335,000,000 A</dd></div>
+<div><dt>By</dt><dd>1 January 2027</dd></div>
+</dl>
+<p class="copy">The floor is the UN population estimate as of 28 December 2026. The target baseline is about <strong>8,335,000,000 A</strong> by 1 January 2027. At blockchain launch in 2027, supply equals world population on the launch date. If population has grown, supply is higher. If it has dropped, supply stays at today’s baseline and does not go lower.</p>
+</section>
+
+<section id="snapshot">
+<h2>12-month lock snapshot</h2>
+<p class="sub">Taken on 31 December 2026 at 23:59 CET. The final list is fixed at that snapshot.</p>
+<dl class="facts">
+<div><dt>Ratio</dt><dd>1 : 100</dd></div>
+<div><dt>Locked AGAMER</dt><dd>628,393</dd></div>
+<div><dt>Coin A to holders</dt><dd>62,839,300 A</dd></div>
+<div><dt>Share of supply</dt><dd>0.75%</dd></div>
+</dl>
+<p class="copy">1 locked AGAMER = 100 A. Based on the latest count of <strong>628,393 locked AGAMER</strong>, holders are set to receive <strong>62,839,300 A</strong>, which is <strong>0.75%</strong> of total supply.</p>
+</section>
+
+<section id="rounds">
+<h2>Five presale rounds</h2>
+<p class="sub">5% of total supply is 416,750,000 A. Each round offers 83,350,000 A. Any round closes early if its cap sells out.</p>
+<div class="table-wrap">
+<table class="rounds">
+<thead><tr><th>Round</th><th>Window (CET)</th><th>Price</th><th>Allocation</th><th>Target</th><th>Status</th></tr></thead>
+<tbody>
+<tr id="row-1"><td data-label="Round">Round 1</td><td data-label="Window">28 Dec 2026 – 31 Dec 2026, 23:59</td><td data-label="Price">$0.00010</td><td data-label="Allocation">83,350,000 A</td><td data-label="Target">$8,335.00</td><td data-label="Status" id="status-1">Live</td></tr>
+<tr id="row-2"><td data-label="Round">Round 2</td><td data-label="Window">5 Jan 2027, 12:00 – 11 Jan 2027, 23:59</td><td data-label="Price">$0.00015</td><td data-label="Allocation">83,350,000 A</td><td data-label="Target">$12,502.50</td><td data-label="Status" id="status-2">Upcoming</td></tr>
+<tr id="row-3"><td data-label="Round">Round 3</td><td data-label="Window">16 Jan 2027, 12:00 – 24 Jan 2027, 23:59</td><td data-label="Price">$0.00020</td><td data-label="Allocation">83,350,000 A</td><td data-label="Target">$16,670.00</td><td data-label="Status" id="status-3">Upcoming</td></tr>
+<tr id="row-4"><td data-label="Round">Round 4</td><td data-label="Window">29 Jan 2027, 12:00 – 7 Feb 2027, 23:59</td><td data-label="Price">$0.00030</td><td data-label="Allocation">83,350,000 A</td><td data-label="Target">$25,005.00</td><td data-label="Status" id="status-4">Upcoming</td></tr>
+<tr id="row-5"><td data-label="Round">Round 5</td><td data-label="Window">12 Feb 2027, 12:00 – 25 Feb 2027, 23:59</td><td data-label="Price">$0.00050</td><td data-label="Allocation">83,350,000 A</td><td data-label="Target">$41,675.00</td><td data-label="Status" id="status-5">Upcoming</td></tr>
+</tbody>
+</table>
+</div>
+<p class="copy">Total target: <strong>$104,187.50</strong> (average $0.00025). Any Coin A not sold in Round 1, or in any earlier round, rolls into the next round and is offered at that later round’s higher price.</p>
+<div class="progress" id="progress">
+<h3 id="progress-title">Round 1 progress</h3>
+<p class="note" id="progress-note">Counting incoming USDT, GRAM and XAUt0 sent to aleksionis.ton during this round with the comment PRESALE-R1. Other jettons are ignored.</p>
+<div class="bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Round progress"><span id="progress-fill"></span></div>
+<div class="meta"><span id="progress-usd">$0.00 / $8,335.00</span><span id="progress-a">0 A allocated</span></div>
+<p class="note" id="progress-updated" style="margin-top:10px">Waiting for the on-chain scan.</p>
+</div>
+</section>
+
+<section id="buy" class="pay">
+<h2>Payment and claim</h2>
+<p class="sub">Read this before you send anything. Your Coin A is bound to the wallet that pays.</p>
+
+<div class="warn-box" role="note">
+<h3>Send only from a wallet you control</h3>
+<p>Pay <strong>only</strong> from a personal non-custodial TON wallet that you control, such as Tonkeeper or MyTonWallet.</p>
+<p><strong>Never send from a centralized exchange or a custodial wallet.</strong> You will not be able to sign the claim transaction from an exchange address, and that payment cannot be claimed.</p>
+<p>Before you sign, check that the recipient is exactly <strong>aleksionis.ton</strong> and <strong id="warn-address">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</strong>.</p>
+</div>
+
+<ol class="rules">
+<li><strong>Payment.</strong> Accepted only in crypto on the TON network: USDT, GRAM, or gold (XAUt0), at the live market rate. Native coin is used only for the network fee.</li>
+<li><strong>Wallet-bound allocation.</strong> Your right to receive Coin A is permanently bound to the exact TON wallet address that sends the presale payment.</li>
+<li><strong>Claim at the 2027 launch.</strong> When the AGAMER blockchain launches, you claim your Coin A by signing a verification transaction from that same TON wallet.</li>
+<li><strong>Unsold rollover.</strong> Any Coin A not sold in Round 1, or in any earlier round, rolls into the next presale round and is offered at that later round’s higher price.</li>
+<li><strong>Round comment.</strong> Include the comment for the open round, such as <strong>PRESALE-R1</strong>. The Buy button and the Tonkeeper link add it for you. The progress bar counts only transfers with that comment.</li>
+</ol>
+
+<div class="coin">
+<p class="wallet-name">Founder’s personal TON wallet</p>
+<p class="domain">aleksionis.ton</p>
+<div class="row"><span>Address</span><code id="presale-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-wallet">Copy</button></div>
+<p class="note" style="margin-top:14px">Presale proceeds are sent directly to the founder's personal TON wallet (aleksionis.ton) and are allocated and used at the owner's discretion.</p>
+<p class="note" style="margin-top:10px">This is the founder’s personal wallet. It is not a project wallet and not a donation wallet. Confirm the full address in Tonkeeper before you sign.</p>
+</div>
+
+<div class="coin" id="calculator">
+<h3 style="margin:0 0 8px;color:#fff;background:none;-webkit-background-clip:unset;background-clip:unset">Live calculator</h3>
+<p class="note" id="price-line">Round 1 price: $0.00010 per A.</p>
+<div class="calc">
+<label>Pay with
+<select id="currency">
+<option value="USDT">USDT</option>
+<option value="GRAM">GRAM</option>
+<option value="XAUt0">XAUt0</option>
+</select>
+</label>
+<label>You pay
+<input id="pay-amount" inputmode="decimal" autocomplete="off" value="10">
+</label>
+<label>Coin A you want
+<input id="receive-amount" inputmode="decimal" autocomplete="off">
+</label>
+</div>
+<p class="master" id="master-line"></p>
+<p class="rate-line" id="rate-line">Loading live rates…</p>
+<div class="out">
+<div><dt>Coin A you receive</dt><dd id="out-a">—</dd></div>
+<div><dt>USD value</dt><dd id="out-usd">—</dd></div>
+</div>
+<p class="note" id="calc-note" style="margin-top:12px">Enter a payment amount, or the Coin A you want. The quote uses the open round’s price and the live rate.</p>
+
+<div id="ton-connect"></div>
+<p class="connected" id="connected-wallet">No wallet connected.</p>
+
+<div class="buy-row">
+<button class="btn" type="button" id="buy-btn">Buy Coin A</button>
+</div>
+<p id="buy-status" role="status">Connect a personal TON wallet, then buy. Check the recipient address in the wallet before you sign.</p>
+
+<div class="fallback">
+<h3>Or send it yourself</h3>
+<p class="note">Use a personal wallet. Copy the address, or open Tonkeeper with the amount and the round comment already filled in. Confirm the recipient is aleksionis.ton and the full address below.</p>
+<div class="row" style="margin-top:12px"><span>Comment</span><code id="round-comment">PRESALE-R1</code><button type="button" id="copy-comment">Copy</button></div>
+<div class="row" style="margin-top:12px"><span>Address</span><code id="fallback-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-fallback">Copy</button></div>
+<div class="cta" style="justify-content:flex-start;margin-top:16px">
+<a class="btn" id="tonkeeper-link" href="https://app.tonkeeper.com/transfer/UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM" target="_blank" rel="noopener">Open in Tonkeeper</a>
+<a class="btn ghost" href="https://tonviewer.com/UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM" target="_blank" rel="noopener">View on Tonviewer</a>
+</div>
+</div>
+</div>
+<p class="copy">Nothing on this page is financial advice. Coin A is claimed on the AGAMER blockchain in 2027, not delivered as a TON jetton at the time of payment.</p>
+</section>
+</main>
+<footer>
+<p>© 2026 Agamer Universe</p>
+<p><a href="https://t.me/agameruniversebot">Bot</a> · <a href="https://t.me/agamer_channel">Channel</a> · <a href="https://t.me/agamer_chat">Chat</a> · <a href="https://getgems.io/agamer">Agamer NFTs</a> · <a href="/tokenomics/">Tokenomics</a> · <a href="/whitepaper/">White Paper</a> · <a href="/presale/">Presale</a> · <a href="/#ai">AI</a> · <a href="/game/">Game</a> · <a href="/film/">Film</a> · <a href="/games/roblox/">Roblox</a> · <a href="/merch/">Merch</a> · <a href="/donate/">Donate</a> · Stickers: <a href="https://t.me/addstickers/AgamerUniverse">AgamerUniverse</a>, <a href="https://t.me/addstickers/AgamerToTheMoon">AgamerToTheMoon</a></p>
+<p class="disc">AGAMER is a utility coin of the Agamer Universe ecosystem. Nothing on this site is financial advice.</p>
+</footer>
+<script src="https://unpkg.com/@tonconnect/ui@2.2.0/dist/tonconnect-ui.min.js"></script>
+<script type="module" src="/presale/presale.js"></script>
+</body>
+</html>
