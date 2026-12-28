@@ -5,28 +5,47 @@
 const PRESALE_WALLET = 'UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM';
 const PRESALE_DOMAIN = 'aleksionis.ton';
 
-// Official TON jetton masters only. Progress and payments match these
-// addresses, never a token symbol or name, so a spoofed jetton is ignored.
+// Native TON is what Tonkeeper and the AGAMER community call Gram.
+// Jetton payments match official masters only, never a token symbol or name.
 // XAUt0 master verified on TonAPI (whitelist, symbol XAUt0, 6 decimals).
+const TON_NATIVE = {
+  key: 'TON',
+  label: 'TON (Gram)',
+  native: true,
+  decimals: 9,
+  fallback: 0.7,
+  ston: 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c'
+};
+
 const JETTONS = {
   USDT: {
+    key: 'USDT',
     label: 'USDT',
+    native: false,
     master: 'EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs',
     decimals: 6,
     fallback: 1
   },
-  GRAM: {
-    label: 'GRAM',
-    master: 'EQC47093oX5Xhb0xuk2lCr2RhS8rj-vul61u4W2UH5ORmG_O',
-    decimals: 9,
-    fallback: 0.000483
-  },
   XAUt0: {
+    key: 'XAUt0',
     label: 'XAUt0',
+    native: false,
     master: 'EQA1R_LuQCLHlMgOo1S4G7Y7W1cd0FrAkbA10Zq7rddKxi9k',
     decimals: 6,
     fallback: 3577.28
   }
+};
+
+const ASSETS = {
+  TON: TON_NATIVE,
+  USDT: JETTONS.USDT,
+  XAUt0: JETTONS.XAUt0
+};
+
+const PAY_DEFAULTS = {
+  USDT: '10',
+  TON: '10',
+  XAUt0: '0.003'
 };
 
 const ROUND_ALLOCATION = 83350000;
@@ -113,6 +132,12 @@ function normalizeAddress(addr) {
   }
 }
 
+function canonicalAddress(addr) {
+  const norm = normalizeAddress(addr);
+  if (!norm || !/^-?\d+:[0-9a-f]{64}$/.test(norm)) return '';
+  return norm;
+}
+
 function rawToFriendly(raw, bounceable) {
   const norm = normalizeAddress(raw);
   if (!norm || !norm.includes(':')) return '';
@@ -134,6 +159,8 @@ function rawToFriendly(raw, bounceable) {
 
 const PRESALE_RAW = friendlyToRaw(PRESALE_WALLET);
 const WHITELIST = {};
+TON_NATIVE.rate = TON_NATIVE.fallback;
+TON_NATIVE.live = false;
 Object.keys(JETTONS).forEach(function (key) {
   const jetton = JETTONS[key];
   jetton.raw = friendlyToRaw(jetton.master);
@@ -229,25 +256,25 @@ function formatDuration(ms) {
   return days + 'd ' + pad2(hours) + 'h ' + pad2(minutes) + 'm ' + pad2(seconds) + 's';
 }
 
-function currentJetton() {
-  return JETTONS[state.currency];
+function currentAsset() {
+  return ASSETS[state.currency] || ASSETS.USDT;
 }
 
 function recomputeFromPay() {
-  const jetton = currentJetton();
+  const asset = currentAsset();
   const round = quoteRound(Date.now());
-  const base = humanToBase($('pay-amount').value, jetton.decimals);
+  const base = humanToBase($('pay-amount').value, asset.decimals);
   if (base === null || base <= 0n) {
     state.payBase = 0n;
     setText('out-a', '—');
     setText('out-usd', '—');
-    setText('calc-note', 'Enter a payment amount with up to ' + jetton.decimals + ' decimal places.');
+    setText('calc-note', 'Enter a payment amount with up to ' + asset.decimals + ' decimal places.');
     updateTonkeeper();
     return;
   }
   state.payBase = base;
-  const human = Number(baseToHuman(base, jetton.decimals));
-  const usd = human * jetton.rate;
+  const human = Number(baseToHuman(base, asset.decimals));
+  const usd = human * asset.rate;
   const coinA = usd * 1e6 / round.priceMicro;
   setText('out-a', formatA(coinA));
   setText('out-usd', formatUsd(usd));
@@ -259,7 +286,7 @@ function recomputeFromPay() {
 }
 
 function recomputeFromReceive() {
-  const jetton = currentJetton();
+  const asset = currentAsset();
   const round = quoteRound(Date.now());
   const raw = $('receive-amount').value.trim();
   if (!/^\d+(\.\d+)?$/.test(raw) || Number(raw) <= 0) {
@@ -268,42 +295,45 @@ function recomputeFromReceive() {
   }
   const coinA = Number(raw);
   const usd = coinA * priceUsd(round);
-  const tokens = usd / jetton.rate;
+  const tokens = usd / asset.rate;
   if (!Number.isFinite(tokens) || tokens <= 0) {
     setText('calc-note', 'That amount cannot be quoted at the current rate.');
     return;
   }
-  const units = BigInt(Math.ceil(tokens * (10 ** jetton.decimals) - 1e-8));
+  const units = BigInt(Math.ceil(tokens * (10 ** asset.decimals) - 1e-8));
   if (units <= 0n) {
     setText('calc-note', 'That amount cannot be quoted at the current rate.');
     return;
   }
-  $('pay-amount').value = baseToHuman(units, jetton.decimals);
+  $('pay-amount').value = baseToHuman(units, asset.decimals);
   recomputeFromPay();
 }
 
 function updateMasterLine() {
-  const jetton = currentJetton();
+  const asset = currentAsset();
+  if (asset.native) {
+    setText('master-line', 'TON (Gram) is the native TON coin. Tonkeeper and TON wallets show it as Gram. Send native TON with the round comment.');
+    return;
+  }
   let extra = '';
-  if (jetton.label === 'GRAM') extra = ' Wallets may show this jetton as GRM. Send this contract, not the native coin.';
-  if (jetton.label === 'XAUt0') extra = ' Tether Gold on TON.';
-  setText('master-line', jetton.label + ' jetton master: ' + jetton.master + '.' + extra);
+  if (asset.label === 'XAUt0') extra = ' Tether Gold on TON.';
+  setText('master-line', asset.label + ' jetton master: ' + asset.master + '.' + extra);
 }
 
 function updateRateLine() {
-  const jetton = currentJetton();
-  const kind = jetton.live ? 'Live rate' : 'Fallback rate';
+  const asset = currentAsset();
+  const kind = asset.live ? 'Live rate' : 'Fallback rate';
   const when = state.ratesUpdated ? ' · updated ' + formatWhen(state.ratesUpdated) : '';
-  setText('rate-line', kind + ': 1 ' + jetton.label + ' = ' + formatRate(jetton.rate) + when);
+  setText('rate-line', kind + ': 1 ' + asset.label + ' = ' + formatRate(asset.rate) + when);
 }
 
 function updateTonkeeper() {
   const link = $('tonkeeper-link');
   const round = activeRound(Date.now());
-  const jetton = currentJetton();
+  const asset = currentAsset();
   const url = new URL('https://app.tonkeeper.com/transfer/' + PRESALE_WALLET);
   if (round && state.payBase > 0n) {
-    url.searchParams.set('jetton', jetton.master);
+    if (!asset.native) url.searchParams.set('jetton', asset.master);
     url.searchParams.set('amount', state.payBase.toString());
     url.searchParams.set('text', round.tag);
   }
@@ -355,18 +385,27 @@ function tickClock() {
   updateTonkeeper();
 }
 
+function tonapiRate(rates, asset) {
+  if (!rates) return NaN;
+  const keys = asset.native ? ['TON', 'ton'] : [asset.master];
+  for (let i = 0; i < keys.length; i++) {
+    const row = rates[keys[i]];
+    const price = row && row.prices ? Number(row.prices.USD) : NaN;
+    if (price > 0) return price;
+  }
+  return NaN;
+}
+
 async function loadRates() {
-  const masters = Object.keys(JETTONS).map(function (key) { return JETTONS[key].master; }).join(',');
+  const tokens = ['ton'].concat(Object.keys(JETTONS).map(function (key) { return JETTONS[key].master; })).join(',');
   const found = {};
   try {
-    const res = await fetch('https://tonapi.io/v2/rates?tokens=' + encodeURIComponent(masters) + '&currencies=usd');
+    const res = await fetch('https://tonapi.io/v2/rates?tokens=' + encodeURIComponent(tokens) + '&currencies=usd');
     if (res.ok) {
       const data = await res.json();
       const rates = data && data.rates ? data.rates : {};
-      Object.keys(JETTONS).forEach(function (key) {
-        const jetton = JETTONS[key];
-        const row = rates[jetton.master];
-        const price = row && row.prices ? Number(row.prices.USD) : NaN;
+      Object.keys(ASSETS).forEach(function (key) {
+        const price = tonapiRate(rates, ASSETS[key]);
         if (price > 0) found[key] = price;
       });
     }
@@ -374,15 +413,17 @@ async function loadRates() {
     // Fall through to the next source.
   }
 
-  const missing = Object.keys(JETTONS).filter(function (key) { return !(found[key] > 0); });
+  const missing = Object.keys(ASSETS).filter(function (key) { return !(found[key] > 0); });
   for (let i = 0; i < missing.length; i++) {
     const key = missing[i];
+    const asset = ASSETS[key];
+    const stonId = asset.native ? asset.ston : asset.master;
     try {
-      const res = await fetch('https://api.ston.fi/v1/assets/' + encodeURIComponent(JETTONS[key].master));
+      const res = await fetch('https://api.ston.fi/v1/assets/' + encodeURIComponent(stonId));
       if (!res.ok) continue;
       const data = await res.json();
-      const asset = data && data.asset ? data.asset : data;
-      const price = Number(asset && (asset.dex_usd_price || asset.third_party_price_usd));
+      const row = data && data.asset ? data.asset : data;
+      const price = Number(row && (row.dex_usd_price || row.third_party_price_usd || row.dex_price_usd || row.third_party_usd_price));
       if (price > 0) found[key] = price;
     } catch (err) {
       // Keep looking.
@@ -390,15 +431,15 @@ async function loadRates() {
   }
 
   let anyLive = false;
-  Object.keys(JETTONS).forEach(function (key) {
-    const jetton = JETTONS[key];
+  Object.keys(ASSETS).forEach(function (key) {
+    const asset = ASSETS[key];
     if (found[key] > 0) {
-      jetton.rate = found[key];
-      jetton.live = true;
+      asset.rate = found[key];
+      asset.live = true;
       anyLive = true;
     } else {
-      jetton.rate = jetton.fallback;
-      jetton.live = false;
+      asset.rate = asset.fallback;
+      asset.live = false;
     }
   });
   state.ratesLive = anyLive;
@@ -408,16 +449,93 @@ async function loadRates() {
   else recomputeFromPay();
 }
 
-function usdFor(jetton, base) {
-  const human = Number(baseToHuman(base, jetton.decimals));
+function usdFor(asset, base) {
+  const human = Number(baseToHuman(base, asset.decimals));
   if (!Number.isFinite(human)) return 0;
-  return human * jetton.rate;
+  return human * asset.rate;
 }
 
-async function fetchRoundEvents(round) {
+function parseAmount(value) {
+  if (typeof value === 'string' && /^\d+$/.test(value)) {
+    const amount = BigInt(value);
+    return amount > 0n ? amount : null;
+  }
+  if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) {
+    return BigInt(value);
+  }
+  return null;
+}
+
+function eventHasJettonTransfer(actions) {
+  for (let i = 0; i < actions.length; i++) {
+    if (actions[i] && actions[i].type === 'JettonTransfer') return true;
+  }
+  return false;
+}
+
+function paymentsFromEvent(ev, round) {
+  const payments = [];
+  const ts = Number(ev && ev.timestamp) * 1000;
+  if (!Number.isFinite(ts) || ts < round.start || ts > round.end) return payments;
+  const actions = ev && Array.isArray(ev.actions) ? ev.actions : [];
+  // A jetton payment can include leftover native TON in the same event.
+  // Count that event as the jetton only, never as a second TON payment.
+  const jettonEvent = eventHasJettonTransfer(actions);
+  for (let a = 0; a < actions.length; a++) {
+    const action = actions[a];
+    if (!action || action.status !== 'ok') continue;
+    if (action.type === 'JettonTransfer') {
+      const jt = action.JettonTransfer;
+      if (!jt) continue;
+      const recipient = normalizeAddress(jt.recipient && jt.recipient.address);
+      if (recipient !== PRESALE_RAW) continue;
+      const sender = normalizeAddress(jt.sender && jt.sender.address);
+      if (!sender || sender === PRESALE_RAW) continue;
+      const master = normalizeAddress(jt.jetton && jt.jetton.address);
+      const jetton = WHITELIST[master];
+      if (!jetton) continue;
+      const comment = typeof jt.comment === 'string' ? jt.comment.trim() : '';
+      if (comment !== round.tag) continue;
+      const amount = parseAmount(jt.amount);
+      if (amount === null) continue;
+      payments.push({
+        eventId: ev.event_id || '',
+        timestamp: ts,
+        round: round,
+        asset: jetton,
+        amount: amount,
+        sender: sender
+      });
+      continue;
+    }
+    if (action.type !== 'TonTransfer' || jettonEvent) continue;
+    const tt = action.TonTransfer;
+    if (!tt) continue;
+    const recipient = normalizeAddress(tt.recipient && tt.recipient.address);
+    if (recipient !== PRESALE_RAW) continue;
+    const sender = normalizeAddress(tt.sender && tt.sender.address);
+    if (!sender || sender === PRESALE_RAW || sender === recipient) continue;
+    if (tt.bounced === true || action.bounced === true) continue;
+    const comment = typeof tt.comment === 'string' ? tt.comment.trim() : '';
+    if (comment !== round.tag) continue;
+    const amount = parseAmount(tt.amount);
+    if (amount === null) continue;
+    payments.push({
+      eventId: ev.event_id || '',
+      timestamp: ts,
+      round: round,
+      asset: TON_NATIVE,
+      amount: amount,
+      sender: sender
+    });
+  }
+  return payments;
+}
+
+async function fetchRoundPayments(round) {
   const startSec = Math.floor(round.start / 1000);
   const endSec = Math.floor(round.end / 1000);
-  const sums = { USDT: 0n, GRAM: 0n, XAUt0: 0n };
+  const payments = [];
   let before = '';
   let pages = 0;
   let complete = true;
@@ -431,44 +549,36 @@ async function fetchRoundEvents(round) {
     const data = await res.json();
     const events = data && Array.isArray(data.events) ? data.events : [];
     for (let e = 0; e < events.length; e++) {
-      const ev = events[e];
-      const ts = Number(ev && ev.timestamp) * 1000;
-      if (!Number.isFinite(ts) || ts < round.start || ts > round.end) continue;
-      const actions = ev && Array.isArray(ev.actions) ? ev.actions : [];
-      for (let a = 0; a < actions.length; a++) {
-        const action = actions[a];
-        if (!action || action.type !== 'JettonTransfer' || action.status !== 'ok') continue;
-        const jt = action.JettonTransfer;
-        if (!jt) continue;
-        const recipient = normalizeAddress(jt.recipient && jt.recipient.address);
-        if (recipient !== PRESALE_RAW) continue;
-        const master = normalizeAddress(jt.jetton && jt.jetton.address);
-        const jetton = WHITELIST[master];
-        if (!jetton) continue;
-        const comment = typeof jt.comment === 'string' ? jt.comment.trim() : '';
-        if (comment !== round.tag) continue;
-        const amount = typeof jt.amount === 'string' && /^\d+$/.test(jt.amount) ? BigInt(jt.amount) : null;
-        if (amount === null || amount <= 0n) continue;
-        sums[jetton.label] += amount;
-      }
+      const found = paymentsFromEvent(events[e], round);
+      for (let i = 0; i < found.length; i++) payments.push(found[i]);
     }
     if (!data.next_from || events.length === 0) break;
     before = String(data.next_from);
     if (pages === 30) complete = false;
   }
+  return { payments: payments, complete: complete };
+}
+
+async function fetchRoundEvents(round) {
+  const result = await fetchRoundPayments(round);
+  const sums = { TON: 0n, USDT: 0n, XAUt0: 0n };
+  for (let i = 0; i < result.payments.length; i++) {
+    const payment = result.payments[i];
+    sums[payment.asset.key] += payment.amount;
+  }
   let usd = 0;
-  Object.keys(JETTONS).forEach(function (key) {
-    usd += usdFor(JETTONS[key], sums[key]);
+  Object.keys(ASSETS).forEach(function (key) {
+    usd += usdFor(ASSETS[key], sums[key]);
   });
   const coinA = usd * 1e6 / round.priceMicro;
-  return { usd: usd, coinA: coinA, complete: complete };
+  return { usd: usd, coinA: coinA, complete: result.complete };
 }
 
 function renderProgress(round, raisedUsd, soldA, offeredA, note) {
   const capUsd = offeredA * priceUsd(round);
   const pct = capUsd > 0 ? Math.max(0, Math.min(100, (raisedUsd / capUsd) * 100)) : 0;
   setText('progress-title', 'Round ' + round.id + ' progress');
-  setText('progress-note', 'Counting incoming USDT, GRAM and XAUt0 sent to ' + PRESALE_DOMAIN + ' during this round with the comment ' + round.tag + '. Other jettons are ignored.');
+  setText('progress-note', 'Counting incoming TON (Gram), USDT and XAUt0 sent to ' + PRESALE_DOMAIN + ' during this round with the comment ' + round.tag + '. Other jettons are ignored.');
   setText('progress-usd', formatUsd(raisedUsd) + ' / ' + formatUsd(capUsd));
   setText('progress-a', formatA(soldA) + ' of ' + offeredA.toLocaleString('en-US') + ' A');
   setText('progress-updated', note);
@@ -516,12 +626,120 @@ async function loadProgress() {
 
 function showConnected(wallet) {
   state.connected = wallet && wallet.account ? wallet.account : null;
+  const lookupConnected = $('lookup-connected');
   if (!state.connected) {
     setText('connected-wallet', 'No wallet connected.');
+    if (lookupConnected) lookupConnected.disabled = true;
     return;
   }
   const friendly = rawToFriendly(state.connected.address, false) || state.connected.address;
   setText('connected-wallet', 'Connected wallet: ' + friendly);
+  if (lookupConnected) lookupConnected.disabled = false;
+}
+
+function isDefaultPayAmount(value) {
+  const s = String(value || '').trim();
+  return s === PAY_DEFAULTS.USDT || s === PAY_DEFAULTS.TON || s === PAY_DEFAULTS.XAUt0;
+}
+
+function applyCurrencyDefault(nextCurrency) {
+  const pay = $('pay-amount');
+  if (!pay) return;
+  if (!pay.value.trim() || isDefaultPayAmount(pay.value)) {
+    pay.value = PAY_DEFAULTS[nextCurrency] || PAY_DEFAULTS.USDT;
+    state.source = 'pay';
+  }
+}
+
+function clearLookupResults() {
+  const results = $('lookup-results');
+  const total = $('lookup-total');
+  if (results) results.replaceChildren();
+  if (total) {
+    total.hidden = true;
+    total.textContent = '';
+  }
+}
+
+function renderLookup(payments, walletRaw, complete) {
+  const results = $('lookup-results');
+  const totalEl = $('lookup-total');
+  clearLookupResults();
+  if (!payments.length) {
+    setText('lookup-status', 'No verified PRESALE-R1 to PRESALE-R5 purchases were found for this wallet.');
+    return;
+  }
+  const list = document.createElement('div');
+  list.className = 'lookup-list';
+  let totalA = 0;
+  payments.forEach(function (payment) {
+    const usd = usdFor(payment.asset, payment.amount);
+    const coinA = usd * 1e6 / payment.round.priceMicro;
+    totalA += coinA;
+    const item = document.createElement('article');
+    item.className = 'lookup-item';
+    const when = document.createElement('p');
+    when.className = 'meta';
+    when.textContent = formatWhen(new Date(payment.timestamp));
+    const round = document.createElement('p');
+    round.textContent = 'Round ' + payment.round.id + ' · ' + payment.round.tag + ' · ' + payment.asset.label;
+    const amount = document.createElement('p');
+    amount.textContent = baseToHuman(payment.amount, payment.asset.decimals) + ' ' + payment.asset.label + ' · ' + formatUsd(usd) + ' · ' + formatA(coinA);
+    const tx = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = 'https://tonviewer.com/transaction/' + encodeURIComponent(payment.eventId);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'View on Tonviewer';
+    tx.appendChild(link);
+    item.appendChild(when);
+    item.appendChild(round);
+    item.appendChild(amount);
+    item.appendChild(tx);
+    list.appendChild(item);
+  });
+  results.appendChild(list);
+  const friendly = rawToFriendly(walletRaw, false) || walletRaw;
+  const extra = complete ? '' : ' The scan was cut short, so this list may be incomplete.';
+  setText('lookup-status', payments.length + ' verified purchase' + (payments.length === 1 ? '' : 's') + ' for ' + friendly + '. USD uses the current rate.' + extra);
+  totalEl.hidden = false;
+  totalEl.textContent = 'Total bound allocation: ' + formatA(totalA);
+}
+
+async function lookupAllocation(rawInput) {
+  const status = $('lookup-status');
+  const button = $('lookup-btn');
+  const walletRaw = canonicalAddress(rawInput);
+  clearLookupResults();
+  if (!walletRaw) {
+    status.textContent = 'Enter a valid TON wallet address: UQ…, EQ…, or raw 0:… .';
+    return;
+  }
+  $('lookup-address').value = rawToFriendly(walletRaw, false) || walletRaw;
+  button.disabled = true;
+  status.textContent = 'Scanning verified on-chain PRESALE payments…';
+  try {
+    const now = Date.now();
+    const payments = [];
+    let complete = true;
+    for (let i = 0; i < ROUNDS.length; i++) {
+      const round = ROUNDS[i];
+      if (now < round.start) break;
+      const result = await fetchRoundPayments(round);
+      if (!result.complete) complete = false;
+      for (let p = 0; p < result.payments.length; p++) {
+        if (canonicalAddress(result.payments[p].sender) === walletRaw) {
+          payments.push(result.payments[p]);
+        }
+      }
+    }
+    payments.sort(function (a, b) { return b.timestamp - a.timestamp; });
+    renderLookup(payments, walletRaw, complete);
+  } catch (err) {
+    status.textContent = 'The allocation scan is unavailable right now. Try again in a moment.';
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function lookupJettonWallet(sender, master) {
@@ -565,42 +783,59 @@ async function buy() {
     status.textContent = 'Enter a payment amount first.';
     return;
   }
-  const jetton = currentJetton();
+  const asset = currentAsset();
   const sender = state.connected.address;
   state.buying = true;
   $('buy-btn').disabled = true;
-  status.textContent = 'Looking up your ' + jetton.label + ' jetton wallet…';
   try {
-    const jettonWallet = await lookupJettonWallet(sender, jetton.master);
-    if (!jettonWallet) {
-      status.textContent = 'No ' + jetton.label + ' jetton wallet was found for this address. TonAPI lookup GET /v2/accounts/{sender}/jettons returned nothing, so this wallet has not held ' + jetton.label + ' yet. Receive the token in this same personal wallet, then try again.';
-      return;
-    }
     const core = await import('https://cdn.jsdelivr.net/npm/@ton/core@0.59.1/+esm');
     const comment = core.beginCell().storeUint(0, 32).storeStringTail(round.tag).endCell();
-    const queryId = BigInt(Date.now());
-    const body = core.beginCell()
-      .storeUint(0x0f8a7ea5, 32)
-      .storeUint(queryId, 64)
-      .storeCoins(state.payBase)
-      .storeAddress(core.Address.parse(PRESALE_WALLET))
-      .storeAddress(core.Address.parse(sender))
-      .storeUint(0, 1)
-      .storeCoins(FORWARD_NANO)
-      .storeBit(1)
-      .storeRef(comment)
-      .endCell();
-    const payload = bytesToBase64(body.toBoc());
-    const destination = rawToFriendly(jettonWallet, true) || jettonWallet;
-    status.textContent = 'Confirm in your wallet. The jetton recipient must be ' + PRESALE_DOMAIN + ' · ' + PRESALE_WALLET + '. Comment ' + round.tag + '. A small native-coin fee is added for the transfer.';
-    await window.tonConnectUI.sendTransaction({
-      validUntil: Math.floor(Date.now() / 1000) + 300,
-      messages: [{
-        address: destination,
-        amount: ATTACHED_NANO.toString(),
-        payload: payload
-      }]
-    });
+    if (asset.native) {
+      const payload = bytesToBase64(comment.toBoc());
+      status.textContent = 'Confirm in your wallet. Send native TON (Gram) to ' + PRESALE_DOMAIN + ' · ' + PRESALE_WALLET + '. Comment ' + round.tag + '.';
+      await window.tonConnectUI.sendTransaction({
+        validUntil: Math.floor(Date.now() / 1000) + 300,
+        messages: [{
+          address: PRESALE_WALLET,
+          amount: state.payBase.toString(),
+          payload: payload
+        }]
+      });
+    } else {
+      if (!asset.master || !WHITELIST[asset.raw]) {
+        status.textContent = 'This currency is not accepted.';
+        return;
+      }
+      status.textContent = 'Looking up your ' + asset.label + ' jetton wallet…';
+      const jettonWallet = await lookupJettonWallet(sender, asset.master);
+      if (!jettonWallet) {
+        status.textContent = 'No ' + asset.label + ' jetton wallet was found for this address. TonAPI lookup GET /v2/accounts/{sender}/jettons returned nothing, so this wallet has not held ' + asset.label + ' yet. Receive the token in this same personal wallet, then try again.';
+        return;
+      }
+      const queryId = BigInt(Date.now());
+      const body = core.beginCell()
+        .storeUint(0x0f8a7ea5, 32)
+        .storeUint(queryId, 64)
+        .storeCoins(state.payBase)
+        .storeAddress(core.Address.parse(PRESALE_WALLET))
+        .storeAddress(core.Address.parse(sender))
+        .storeUint(0, 1)
+        .storeCoins(FORWARD_NANO)
+        .storeBit(1)
+        .storeRef(comment)
+        .endCell();
+      const payload = bytesToBase64(body.toBoc());
+      const destination = rawToFriendly(jettonWallet, true) || jettonWallet;
+      status.textContent = 'Confirm in your wallet. The jetton recipient must be ' + PRESALE_DOMAIN + ' · ' + PRESALE_WALLET + '. Comment ' + round.tag + '. A small native TON (Gram) fee is added for the transfer.';
+      await window.tonConnectUI.sendTransaction({
+        validUntil: Math.floor(Date.now() / 1000) + 300,
+        messages: [{
+          address: destination,
+          amount: ATTACHED_NANO.toString(),
+          payload: payload
+        }]
+      });
+    }
     status.textContent = 'Transaction sent. Coin A stays bound to this wallet and is claimed from the same wallet when the AGAMER blockchain launches in 2027.';
     loadProgress();
   } catch (err) {
@@ -632,7 +867,9 @@ function bind() {
   setText('warn-address', PRESALE_WALLET);
 
   $('currency').addEventListener('change', function () {
-    state.currency = $('currency').value;
+    const next = ASSETS[$('currency').value] ? $('currency').value : 'USDT';
+    if (state.source !== 'receive') applyCurrencyDefault(next);
+    state.currency = next;
     updateMasterLine();
     updateRateLine();
     if (state.source === 'receive') recomputeFromReceive();
@@ -650,6 +887,18 @@ function bind() {
   $('copy-wallet').addEventListener('click', function () { copyText(PRESALE_WALLET, $('copy-wallet')); });
   $('copy-fallback').addEventListener('click', function () { copyText(PRESALE_WALLET, $('copy-fallback')); });
   $('copy-comment').addEventListener('click', function () { copyText($('round-comment').textContent, $('copy-comment')); });
+  $('lookup-btn').addEventListener('click', function () { lookupAllocation($('lookup-address').value); });
+  $('lookup-address').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      lookupAllocation($('lookup-address').value);
+    }
+  });
+  $('lookup-connected').addEventListener('click', function () {
+    if (!state.connected || !state.connected.address) return;
+    $('lookup-address').value = rawToFriendly(state.connected.address, false) || state.connected.address;
+    lookupAllocation(state.connected.address);
+  });
 
   updateMasterLine();
   updateRateLine();
