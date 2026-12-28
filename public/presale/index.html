@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AGAMER Blockchain — Coin A Presale</title>
-<meta name="description" content="Coin A presale for the AGAMER blockchain. Five rounds from 28 December 2026 to 25 February 2027. Pay in USDT, GRAM or XAUt0 on TON from a wallet you control.">
+<meta name="description" content="Coin A presale for the AGAMER blockchain. Five rounds from 28 December 2026 to 25 February 2027. Pay in TON (Gram), USDT or XAUt0 on TON from a wallet you control.">
 <link rel="canonical" href="https://agamer.space/presale/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
@@ -47,6 +47,22 @@
 .bar{height:14px;border-radius:999px;background:#000;border:1px solid #f5c54244;overflow:hidden;margin:14px 0 10px}
 .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd75e,var(--g2));transition:width .4s ease}
 .progress .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--m);font-size:.92rem}
+.lookup-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lookup-row input{flex:1;min-width:220px;background:#000;color:#fff;border:1px solid #f5c54255;border-radius:12px;padding:12px 14px;font:inherit}
+.lookup-row input:focus{outline:2px solid var(--g);outline-offset:1px}
+.lookup-row .btn{border:0;cursor:pointer;font:inherit;padding:12px 18px}
+.lookup-row .btn.ghost{background:none;color:var(--g);border:1px solid var(--g);box-shadow:none}
+.lookup-row .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.lookup-list{display:grid;gap:10px;margin-top:16px}
+.lookup-item{background:#000;border:1px solid #f5c54233;border-radius:12px;padding:12px 14px}
+.lookup-item p{margin:0 0 4px;color:var(--t);font-size:.92rem}
+.lookup-item p:last-child{margin:0}
+.lookup-item .meta{color:var(--m);font-size:.82rem}
+.lookup-total{margin:14px 0 0;color:#fff;font-weight:700}
+.lookup-ledger{margin-top:16px}
+.lookup-ledger .btn.ghost{display:inline-block}
+.wallet-address code{font-size:.78rem;padding:8px 10px;line-height:1.45;letter-spacing:.01em;word-break:break-all;overflow-wrap:anywhere}
+.copy code{display:inline;flex:none;padding:1px 6px;font-size:.82rem;overflow-wrap:anywhere;word-break:break-all}
 .warn-box{max-width:800px;margin:28px auto 0;background:#1a1204;border:2px solid var(--g);border-radius:18px;padding:22px 22px 18px;box-shadow:0 0 40px #f5c54233}
 .warn-box h3{margin:0 0 10px;color:#ffe08a;font-size:1.2rem;background:none;-webkit-background-clip:unset;background-clip:unset}
 .warn-box p{margin:0 0 .7em;color:var(--t)}
@@ -83,7 +99,10 @@
 .hero.presale{padding-top:20px}
 .calc,.out{grid-template-columns:1fr}
 .buy-row .btn,.buy-row .btn.ghost{width:100%;text-align:center}
-.progress,.warn-box{padding:18px}
+.progress,.warn-box,.lookup{padding:18px}
+.lookup-row .btn,.lookup-row .btn.ghost,.lookup-ledger .btn.ghost{width:100%;text-align:center}
+.wallet-address{flex-direction:column;align-items:stretch}
+.wallet-address button{width:100%}
 }
 @media(max-width:760px){
 .table-wrap{overflow:visible;border:0;background:transparent}
@@ -151,10 +170,26 @@
 <p class="copy">Total target: <strong>$104,187.50</strong> (average $0.00025). Any Coin A not sold in Round 1, or in any earlier round, rolls into the next round and is offered at that later round’s higher price.</p>
 <div class="progress" id="progress">
 <h3 id="progress-title">Round 1 progress</h3>
-<p class="note" id="progress-note">Counting incoming USDT, GRAM and XAUt0 sent to aleksionis.ton during this round with the comment PRESALE-R1. Other jettons are ignored.</p>
+<p class="note" id="progress-note">Counting incoming TON (Gram), USDT and XAUt0 sent to aleksionis.ton during this round with the comment PRESALE-R1. Other jettons are ignored.</p>
 <div class="bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Round progress"><span id="progress-fill"></span></div>
 <div class="meta"><span id="progress-usd">$0.00 / $8,335.00</span><span id="progress-a">0 A allocated</span></div>
 <p class="note" id="progress-updated" style="margin-top:10px">Waiting for the on-chain scan.</p>
+</div>
+<div class="progress lookup" id="allocation-lookup">
+<h3>Check your allocation</h3>
+<p class="note">Paste the TON wallet that sent the presale payment. User-friendly UQ… / EQ… addresses and raw 0:… addresses all match the same wallet. Coin A stays bound to that sending wallet.</p>
+<div class="lookup-row">
+<input id="lookup-address" type="text" autocomplete="off" spellcheck="false" placeholder="UQ…, EQ…, or 0:…" aria-label="TON wallet address">
+<button class="btn" type="button" id="lookup-btn">Check allocation</button>
+<button class="btn ghost" type="button" id="lookup-connected" disabled>Use connected wallet</button>
+</div>
+<p class="note" id="lookup-status" style="margin-top:12px">Enter a wallet address to see verified PRESALE-R1 to PRESALE-R5 purchases.</p>
+<div id="lookup-results"></div>
+<p class="lookup-total" id="lookup-total" hidden></p>
+<div class="lookup-ledger">
+<p class="note">Verified purchases with locked payment-time USD rates are also archived in the public ledger.</p>
+<a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1ZcDGxXaiMGZVJNYfzm7G9ydwflzXU_PF2gbPjSxgWPY/edit" target="_blank" rel="noopener noreferrer">Open public presale ledger</a>
+</div>
 </div>
 </section>
 
@@ -170,17 +205,18 @@
 </div>
 
 <ol class="rules">
-<li><strong>Payment.</strong> Accepted only in crypto on the TON network: USDT, GRAM, or gold (XAUt0), at the live market rate. Native coin is used only for the network fee.</li>
+<li><strong>Payment.</strong> Accepted only in crypto on the TON network: native TON (Gram), USDT, or gold (XAUt0), at the live market rate. Tonkeeper and TON wallets show native TON as Gram. USDT and XAUt0 transfers also need a small native TON (Gram) network fee.</li>
 <li><strong>Wallet-bound allocation.</strong> Your right to receive Coin A is permanently bound to the exact TON wallet address that sends the presale payment.</li>
 <li><strong>Claim at the 2027 launch.</strong> When the AGAMER blockchain launches, you claim your Coin A by signing a verification transaction from that same TON wallet.</li>
 <li><strong>Unsold rollover.</strong> Any Coin A not sold in Round 1, or in any earlier round, rolls into the next presale round and is offered at that later round’s higher price.</li>
 <li><strong>Round comment.</strong> Include the comment for the open round, such as <strong>PRESALE-R1</strong>. The Buy button and the Tonkeeper link add it for you. The progress bar counts only transfers with that comment.</li>
 </ol>
+<p class="copy">Accepted payments: <strong>TON (Gram)</strong>, the native TON coin; <strong>USDT</strong> jetton master <code>EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs</code>; and <strong>XAUt0</strong> jetton master <code>EQA1R_LuQCLHlMgOo1S4G7Y7W1cd0FrAkbA10Zq7rddKxi9k</code>. Other jettons are ignored.</p>
 
 <div class="coin">
 <p class="wallet-name">Founder’s personal TON wallet</p>
 <p class="domain">aleksionis.ton</p>
-<div class="row"><span>Address</span><code id="presale-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-wallet">Copy</button></div>
+<div class="row wallet-address"><span>Address</span><code id="presale-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-wallet">Copy</button></div>
 <p class="note" style="margin-top:14px">Presale proceeds are sent directly to the founder's personal TON wallet (aleksionis.ton) and are allocated and used at the owner's discretion.</p>
 <p class="note" style="margin-top:10px">This is the founder’s personal wallet. It is not a project wallet and not a donation wallet. Confirm the full address in Tonkeeper before you sign.</p>
 </div>
@@ -192,7 +228,7 @@
 <label>Pay with
 <select id="currency">
 <option value="USDT">USDT</option>
-<option value="GRAM">GRAM</option>
+<option value="TON">TON (Gram)</option>
 <option value="XAUt0">XAUt0</option>
 </select>
 </label>
@@ -221,9 +257,9 @@
 
 <div class="fallback">
 <h3>Or send it yourself</h3>
-<p class="note">Use a personal wallet. Copy the address, or open Tonkeeper with the amount and the round comment already filled in. Confirm the recipient is aleksionis.ton and the full address below.</p>
+<p class="note">Use a personal wallet. Copy the address, or open Tonkeeper with the amount and the round comment already filled in. For TON (Gram), send native TON. For USDT or XAUt0, send that jetton. Confirm the recipient is aleksionis.ton and the full address below.</p>
 <div class="row" style="margin-top:12px"><span>Comment</span><code id="round-comment">PRESALE-R1</code><button type="button" id="copy-comment">Copy</button></div>
-<div class="row" style="margin-top:12px"><span>Address</span><code id="fallback-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-fallback">Copy</button></div>
+<div class="row wallet-address" style="margin-top:12px"><span>Address</span><code id="fallback-wallet">UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM</code><button type="button" id="copy-fallback">Copy</button></div>
 <div class="cta" style="justify-content:flex-start;margin-top:16px">
 <a class="btn" id="tonkeeper-link" href="https://app.tonkeeper.com/transfer/UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM" target="_blank" rel="noopener">Open in Tonkeeper</a>
 <a class="btn ghost" href="https://tonviewer.com/UQA6-sBoMHIvTpNiOSGHdQ9nybQ2JJISx9Wc6TEhgXuk6hRM" target="_blank" rel="noopener">View on Tonviewer</a>
