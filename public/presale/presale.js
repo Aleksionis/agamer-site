@@ -50,6 +50,7 @@ const PAY_DEFAULTS = {
 
 const ROUND_ALLOCATION = 83350000;
 const CET_OFFSET_MS = 60 * 60 * 1000;
+const CAMPAIGN_LAUNCH_MS = Date.parse('2026-12-29T21:00:00+01:00');
 
 function cet(year, month, day, hour, minute, second) {
   return Date.UTC(year, month - 1, day, hour, minute, second) - CET_OFFSET_MS;
@@ -256,6 +257,53 @@ function formatDuration(ms) {
   return days + 'd ' + pad2(hours) + 'h ' + pad2(minutes) + 'm ' + pad2(seconds) + 's';
 }
 
+function campaignParts(ms) {
+  if (ms < 0) ms = 0;
+  const total = Math.floor(ms / 1000);
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60
+  };
+}
+
+function tickCampaignCountdown(now) {
+  const card = $('campaign-countdown');
+  if (!card) return;
+  if (now >= CAMPAIGN_LAUNCH_MS) {
+    card.classList.add('is-live');
+    card.setAttribute('aria-labelledby', 'campaign-live-badge');
+    return;
+  }
+  card.classList.remove('is-live');
+  card.setAttribute('aria-labelledby', 'campaign-countdown-label');
+  const remaining = CAMPAIGN_LAUNCH_MS - now;
+  const parts = campaignParts(remaining);
+  const showDays = remaining >= 86400000;
+  const daysUnit = $('campaign-days-unit');
+  const daysSep = $('campaign-days-sep');
+  if (daysUnit) daysUnit.hidden = !showDays;
+  if (daysSep) daysSep.hidden = !showDays;
+  setText('campaign-days', pad2(parts.days));
+  setText('campaign-hours', pad2(parts.hours));
+  setText('campaign-minutes', pad2(parts.minutes));
+  setText('campaign-seconds', pad2(parts.seconds));
+  const time = $('campaign-countdown-time');
+  if (time) {
+    time.setAttribute(
+      'aria-label',
+      (showDays ? pad2(parts.days) + ' days, ' : '') +
+        pad2(parts.hours) +
+        ' hours, ' +
+        pad2(parts.minutes) +
+        ' minutes, ' +
+        pad2(parts.seconds) +
+        ' seconds until the Global Advertising Campaign launch'
+    );
+  }
+}
+
 function currentAsset() {
   return ASSETS[state.currency] || ASSETS.USDT;
 }
@@ -342,6 +390,7 @@ function updateTonkeeper() {
 
 function tickClock() {
   const now = Date.now();
+  tickCampaignCountdown(now);
   const live = activeRound(now);
   const upcoming = nextRound(now);
   ROUNDS.forEach(function (round) {
