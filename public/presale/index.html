@@ -26,6 +26,21 @@
 .hero.presale .logo{width:min(220px,56vw)}
 .hero.presale .lead,.hero.presale .sub{max-width:760px}
 .hero.presale .sub+.sub{margin-top:.85em}
+.campaign-countdown{max-width:640px;margin:26px auto 0;padding:22px 22px 18px;background:linear-gradient(165deg,#16120a 0,#0b0905 55%,#070604 100%);border:1px solid #f5c54255;border-radius:20px;box-shadow:0 0 40px #f5c54222,inset 0 1px 0 #f5c54222;text-align:center}
+.campaign-countdown-label{margin:0;color:#ffd99a;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.campaign-countdown-time{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:14px 0 0;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.campaign-unit{min-width:4.2ch;display:flex;flex-direction:column;align-items:center;gap:4px}
+.campaign-unit[hidden],.campaign-sep[hidden]{display:none}
+.campaign-digits{display:block;min-width:2.1ch;color:#fff;font-size:clamp(1.7rem,6.4vw,2.55rem);font-weight:800;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;text-shadow:0 0 18px #f5c54255}
+.campaign-unit-name{color:var(--m);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.campaign-sep{color:var(--g);font-size:clamp(1.45rem,5.4vw,2.2rem);font-weight:700;line-height:1;padding-top:.08em;font-variant-numeric:tabular-nums}
+.campaign-countdown-sub{margin:14px 0 0;color:var(--m);font-size:.9rem;line-height:1.5}
+.campaign-live-badge{display:none;margin:0 auto;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#ffe08a,var(--g),var(--g2));color:#000;font-weight:800;letter-spacing:.04em;box-shadow:0 0 28px #f5c542aa,0 0 64px #f5c54255}
+.campaign-countdown.is-live{padding:26px 22px;border-color:var(--g);box-shadow:0 0 48px #f5c54255,inset 0 1px 0 #ffe08a55}
+.campaign-countdown.is-live .campaign-countdown-pending{display:none}
+.campaign-countdown.is-live .campaign-live-badge{display:inline-flex;align-items:center;justify-content:center;animation:campaign-glow 2.2s ease-in-out infinite}
+@keyframes campaign-glow{50%{box-shadow:0 0 40px #f5c542dd,0 0 84px #f5c54288}}
+@media(prefers-reduced-motion:reduce){.campaign-countdown.is-live .campaign-live-badge{animation:none}}
 .status{display:inline-flex;align-items:center;gap:8px;margin:22px auto 0;padding:8px 16px;border:1px solid #f5c54266;border-radius:999px;color:#ffe08a;font-weight:700}
 .status .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:28px auto 0;max-width:900px}
@@ -97,6 +112,11 @@
 .master{margin:8px 0 0;color:var(--m);font-size:.85rem;overflow-wrap:anywhere}
 @media(max-width:700px){
 .hero.presale{padding-top:20px}
+.campaign-countdown{padding:18px 14px 16px;margin-top:20px}
+.campaign-countdown-time{gap:5px}
+.campaign-unit{min-width:3.4ch}
+.campaign-countdown-sub{font-size:.84rem}
+.campaign-live-badge{width:100%;padding:12px 14px;font-size:.95rem}
 .calc,.out{grid-template-columns:1fr}
 .buy-row .btn,.buy-row .btn.ghost{width:100%;text-align:center}
 .progress,.warn-box,.lookup{padding:18px}
@@ -123,6 +143,22 @@
 <img class="logo" src="/assets/coin-a-logo.svg" alt="Coin A logo" width="220" height="220">
 <h1>AGAMER Blockchain — <span>Coin A Presale</span></h1>
 <p class="lead">Coin A is the native coin of the upcoming AGAMER blockchain, launching in 2027. The current AGAMER jetton stays on TON.</p>
+<aside class="campaign-countdown" id="campaign-countdown" aria-labelledby="campaign-countdown-label">
+<div class="campaign-countdown-pending">
+<p class="campaign-countdown-label" id="campaign-countdown-label">GLOBAL ADVERTISING CAMPAIGN LAUNCHES IN</p>
+<p class="campaign-countdown-time" id="campaign-countdown-time" role="timer" aria-live="polite" aria-atomic="true">
+<span class="campaign-unit" id="campaign-days-unit"><span class="campaign-digits" id="campaign-days">00</span><span class="campaign-unit-name">Days</span></span>
+<span class="campaign-sep" id="campaign-days-sep" aria-hidden="true">:</span>
+<span class="campaign-unit"><span class="campaign-digits" id="campaign-hours">00</span><span class="campaign-unit-name">Hours</span></span>
+<span class="campaign-sep" aria-hidden="true">:</span>
+<span class="campaign-unit"><span class="campaign-digits" id="campaign-minutes">00</span><span class="campaign-unit-name">Mins</span></span>
+<span class="campaign-sep" aria-hidden="true">:</span>
+<span class="campaign-unit"><span class="campaign-digits" id="campaign-seconds">00</span><span class="campaign-unit-name">Secs</span></span>
+</p>
+<p class="campaign-countdown-sub">Dec 29, 2026 · 21:00 CET — Round 1 ($0.00010) is open inside the community before outside traffic arrives.</p>
+</div>
+<p class="campaign-live-badge" id="campaign-live-badge">Global Advertising Campaign Is LIVE</p>
+</aside>
 <p class="status"><span class="dot" aria-hidden="true"></span><span id="round-status">Round 1 is live</span></p>
 <p class="sub" id="countdown" style="margin-top:12px">Round 1 closes 31 December 2026, 23:59 CET.</p>
 <div class="cta"><a class="btn" href="#buy">Buy Coin A</a><a class="btn ghost" href="#rounds">See the rounds</a></div>
