@@ -885,7 +885,7 @@ async function buy() {
         }]
       });
     }
-    status.textContent = 'Transaction sent. Coin A stays bound to this wallet and is claimed from the same wallet when the AGAMER blockchain launches in 2027.';
+    status.textContent = 'Transaction sent. Coin A stays bound to this wallet until a recorded transfer after Round 1, and is claimed from the wallet that holds the allocation when the AGAMER blockchain launches in 2027.';
     loadProgress();
   } catch (err) {
     const message = err && err.message ? String(err.message) : '';
