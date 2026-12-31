@@ -123,6 +123,9 @@
 .lookup-row .btn,.lookup-row .btn.ghost,.lookup-ledger .btn.ghost{width:100%;text-align:center}
 .wallet-address{flex-direction:column;align-items:stretch}
 .wallet-address button{width:100%}
+.tesla-photo{margin-top:22px}
+.tesla-grid{margin-top:20px;gap:12px}
+.tesla-grid .card{padding:20px}
 }
 @media(max-width:760px){
 .table-wrap{overflow:visible;border:0;background:transparent}
@@ -133,6 +136,25 @@
 .rounds tr.is-live{border-color:var(--g)}
 .rounds td{border:0;padding:3px 0}
 .rounds td::before{content:attr(data-label);display:inline-block;min-width:92px;color:var(--m);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+}
+#tesla-giveaway{scroll-margin-top:88px}
+.tesla-photo{margin:28px auto 0;max-width:960px}
+.tesla-photo img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #f5c54244;box-shadow:0 0 50px #f5c54222;background:#070604}
+.tesla-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px auto 0;max-width:960px;text-align:left}
+.tesla-grid .card{padding:24px}
+.tesla-grid .card h3{margin:0 0 12px;color:#ffe08a;font-size:1.12rem;background:none;-webkit-background-clip:unset;background-clip:unset}
+.tesla-grid ul,.tesla-grid ol{margin:0;padding:0 0 0 1.2em;color:var(--m)}
+.tesla-grid li{margin:0 0 .75em}
+.tesla-grid li:last-child{margin:0}
+.tesla-grid strong{color:var(--t)}
+.tesla-how{grid-column:1 / -1}
+.tesla-how ol{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.tesla-how li{margin:0}
+@media(max-width:800px){
+.tesla-grid,.tesla-how ol{grid-template-columns:1fr}
+.tesla-how{grid-column:auto}
+.tesla-how li{margin:0 0 .75em}
+.tesla-how li:last-child{margin:0}
 }
 </style>
 </head>
@@ -162,6 +184,44 @@
 <p class="status"><span class="dot" aria-hidden="true"></span><span id="round-status">Round 1 is live</span></p>
 <p class="sub" id="countdown" style="margin-top:12px">Round 1 closes 31 December 2026, 23:59 CET.</p>
 <div class="cta"><a class="btn" href="#buy">Buy Coin A</a><a class="btn ghost" href="#rounds">See the rounds</a></div>
+</section>
+
+<section id="tesla-giveaway">
+<h2>Win a Tesla Model S</h2>
+<p class="sub">Lock AGAMER or join the Coin A presale and enter the draw for a real Tesla Model S (2023 or newer), finished in Coin A livery.</p>
+<figure class="tesla-photo">
+<picture>
+<source srcset="/assets/coin-a-tesla-giveaway.webp" type="image/webp">
+<img src="/assets/coin-a-tesla-giveaway.jpg" alt="Grey Tesla Model S with the gold Coin A logo airbrushed on the hood and both front doors, shown on a dark reflective studio floor." width="1280" height="720">
+</picture>
+</figure>
+<div class="tesla-grid">
+<div class="card">
+<h3>Who takes part</h3>
+<ul>
+<li>Every TON wallet that locks at least <strong>10,000 AGAMER</strong> for 12 months by <strong>31 December 2026, 23:59 CET</strong> (today is the last day to lock).</li>
+<li>Every wallet that buys at least <strong>1,000,000 A</strong> in the Coin A presale.</li>
+</ul>
+</div>
+<div class="card">
+<h3>The winner chooses</h3>
+<ul>
+<li>Take the car, handed over publicly.</li>
+<li>Have it sold publicly and receive the money in fiat or crypto.</li>
+<li>Stay anonymous: on the winner's instruction, AGAMER sells the car at auction at any time and the winner receives the proceeds.</li>
+</ul>
+</div>
+<div class="card tesla-how">
+<h3>How it works</h3>
+<ol>
+<li>The car is bought at auction in advance, and the purchase is announced publicly.</li>
+<li>It is serviced at an official Tesla service center and brought to full working condition (it is a used car, so any faults are fixed).</li>
+<li>The Coin A logo is airbrushed on the hood, with smaller logos possibly on the left and right front doors.</li>
+<li>The draw takes place on our website in 2027, on the day Coin A launches on the AGAMER blockchain, using an open-source randomizer: anyone can check the code.</li>
+<li>One wallet from the eligible lockers and presale buyers wins.</li>
+</ol>
+</div>
+</div>
 </section>
 
 <section id="supply">
