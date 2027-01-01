@@ -1,0 +1,28 @@
+/* New Year 2027 homepage greeting. Remove this file with the matching homepage block. */
+section.ny2027{padding-top:16px;padding-bottom:36px;text-align:center}
+.ny2027-kicker{margin:0 0 .3em;color:var(--g);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.ny2027 h2{margin:0 0 .28em;font-size:clamp(1.7rem,3.8vw,2.45rem)}
+.ny2027-lead,.ny2027-sub{max-width:680px;margin:0 auto;text-align:center}
+.ny2027-lead{color:var(--t);font-size:1.08rem;line-height:1.65}
+.ny2027-sub{margin-top:.45em;color:var(--m);font-size:1.02rem}
+.ny2027-player{position:relative;width:min(100%,960px,max(280px,calc((100vh - 430px) * 16 / 9)));margin:12px auto 0;aspect-ratio:16/9;overflow:hidden;border-radius:16px;border:1px solid #f5c54233;box-shadow:0 0 50px #f5c54222;background:#000}
+.ny2027-player iframe,.ny2027-facade,.ny2027-facade picture,.ny2027-facade img{display:block;width:100%;height:100%;border:0}
+.ny2027-facade{position:relative;padding:0;border:0;border-radius:0;background:#000;cursor:pointer}
+.ny2027-facade img{object-fit:cover}
+.ny2027-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#0000 40%,#0008);pointer-events:none}
+.ny2027-play::before{content:"";width:74px;height:74px;border-radius:50%;background:linear-gradient(90deg,#ffd75e,var(--g2));box-shadow:0 0 28px #f5c54288}
+.ny2027-play::after{content:"";position:absolute;width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #000;margin-left:4px}
+.ny2027-facade:hover .ny2027-play::before,.ny2027-facade:focus-visible .ny2027-play::before{box-shadow:0 0 40px #f5c542cc}
+.ny2027-facade:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.ny2027-links{margin:10px 0 0;color:var(--m);font-size:.92rem}
+.ny2027-links a{color:var(--g)}
+@media(max-width:600px){
+section.ny2027{padding-top:18px;padding-bottom:32px}
+.ny2027-lead{font-size:1.02rem}
+.ny2027-player{width:100%}
+.ny2027-play::before{width:62px;height:62px}
+.ny2027-play::after{border-width:10px 0 10px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+.ny2027-facade,.ny2027-play::before{transition:none}
+}
