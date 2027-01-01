@@ -6,10 +6,32 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://agamer.space/assets/og-image.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<!-- BEGIN new-year-2027: remove this stylesheet, the matching homepage section/script, and /assets/year-of-the-fire-goat-2027.* to take the greeting down -->
+<link rel="stylesheet" href="/css/new-year-2027.css">
+<!-- END new-year-2027 stylesheet -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agamer Universe","url":"https://agamer.space/","logo":"https://agamer.space/assets/logo-512.png","sameAs":["https://t.me/agamer_channel","https://t.me/agamer_chat","https://t.me/agameruniversebot","https://getgems.io/agamer","https://t.me/addstickers/AgamerUniverse","https://t.me/addstickers/AgamerToTheMoon"]}</script>
 </head><body>
 <header class="nav"><a class="brand" href="#top"><img src="/assets/favicon-32.png" alt="" width="28" height="28">Agamer Universe</a><nav><a href="#about">About</a><a href="#ai">AI</a><a href="#coin">AGAMER</a><a href="#wallets">Wallets</a><a href="/tokenomics/">Tokenomics</a><a href="/whitepaper/">White Paper</a><a href="/presale/">Presale</a><a href="/game/">Game</a><a class="film" href="/film/">Film</a><a href="#play">Play</a><a href="#poker">Poker</a><a href="/games/">Games</a><a href="/games/roblox/">Roblox</a><a href="/merch/">Merch</a><a href="/donate/">Donate</a><a href="#trading">Trading robots (paused)</a><a href="#community">Community</a></nav></header>
 <main id="top">
+<!-- BEGIN new-year-2027 -->
+<section class="ny2027" id="new-year-2027" aria-labelledby="ny2027-title">
+<p class="ny2027-kicker">New Year 2027</p>
+<h2 id="ny2027-title">Happy New Year 2027 from AGAMER!</h2>
+<p class="ny2027-lead">Thank you for being part of this community. Your play, kindness, and good company made the year brighter.</p>
+<p class="ny2027-sub">Welcome to the Year of the Fire Goat. We are glad to start it with you — enjoy our New Year music video.</p>
+<div class="ny2027-player" id="ny2027-player">
+<button class="ny2027-facade" type="button" aria-label="Play AGAMER — Year of the Fire Goat music video">
+<picture><source srcset="/assets/year-of-the-fire-goat-2027.webp" type="image/webp"><img src="/assets/year-of-the-fire-goat-2027.jpg" alt="Poster for AGAMER — Year of the Fire Goat: a black goat with glowing horns stands on a cliff above a golden city as fireworks burst behind it." width="1280" height="720"></picture>
+<span class="ny2027-play" aria-hidden="true"></span>
+</button>
+<noscript>
+<style>.ny2027-facade{display:none}</style>
+<iframe src="https://www.youtube-nocookie.com/embed/NmO5XTC4Zws?rel=0" title="AGAMER — Year of the Fire Goat | New Year 2027 Music Video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</noscript>
+</div>
+<p class="ny2027-links"><a href="https://youtu.be/NmO5XTC4Zws" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://t.me/addstickers/AgamerCoinA" target="_blank" rel="noopener">Fire Goat sticker pack</a></p>
+</section>
+<!-- END new-year-2027 -->
 <section class="hero"><img class="logo" src="/assets/logo-512.png" alt="AGAMER coin logo" width="260" height="260">
 <h1>Agamer <span>Universe</span></h1><p class="lead">A Telegram ecosystem on TON with games, a built-in marketplace for Agamer NFTs and Telegram Gifts, and auctions — powered by the AGAMER coin.</p>
 <div class="cta"><a class="btn" href="https://t.me/agameruniversebot" target="_blank" rel="noopener">Open @agameruniversebot</a><a class="btn ghost" href="/film/">Watch the trailer</a><a class="btn ghost" href="#coin">About AGAMER</a><a class="btn ghost" href="/donate/">Support Agamer</a></div></section>
@@ -114,4 +136,24 @@
 <!-- TODO: add contact email once the mailbox exists and is verified: <a href="mailto:contact@agamer.space">contact@agamer.space</a> -->
 <p class="disc">AGAMER is a utility coin of the Agamer Universe ecosystem. Agamer is a community project with no legal entity behind it. Nothing on this site is financial advice.</p></footer>
 <script>document.querySelectorAll('#copy,[data-copy]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-copy')||'ca';var el=document.getElementById(id);if(!el)return;navigator.clipboard.writeText(el.textContent).then(function(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t},1500)})})});</script>
+<!-- BEGIN new-year-2027 player -->
+<script>
+(function(){
+  var player=document.getElementById('ny2027-player');
+  if(!player)return;
+  var facade=player.querySelector('.ny2027-facade');
+  if(!facade)return;
+  facade.addEventListener('click',function(){
+    var iframe=document.createElement('iframe');
+    iframe.src='https://www.youtube-nocookie.com/embed/NmO5XTC4Zws?autoplay=1&rel=0&playsinline=1';
+    iframe.title='AGAMER — Year of the Fire Goat | New Year 2027 Music Video';
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen=true;
+    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    iframe.setAttribute('loading','lazy');
+    player.replaceChildren(iframe);
+  });
+})();
+</script>
+<!-- END new-year-2027 player -->
 </body></html>
